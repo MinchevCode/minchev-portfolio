@@ -1,0 +1,3528 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мартин Минчев - Портфолио</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <link rel="icon" href="nobgimg1.png" type="image/x-icon" />
+    <link rel="manifest" href="manifest.json">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+    <meta name="theme-color" content="#007bff">
+    <style>
+      /* =============================================
+         БАЗОВИ НАСТРОЙКИ
+         ============================================= */
+      html {
+        scroll-behavior: smooth;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background-color: #000;
+        color: #fff;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        height: auto;
+      }
+
+      /* =============================================
+         MOBILE HAMBURGER MENU
+         ============================================= */
+      .mobile-menu-toggle {
+        display: none;
+        position: fixed;
+        top: 30px;
+        left: 20px;
+        z-index: 3000;
+        background: rgba(0, 30, 20, 0.85);
+        border: 1px solid rgba(0, 100, 70, 0.6);
+        border-radius: 8px;
+        width: 46px;
+        height: 46px;
+        cursor: pointer;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        transition: background 0.3s ease, border-color 0.3s ease;
+      }
+      .mobile-menu-toggle:hover {
+        background: rgba(0, 60, 40, 0.95);
+        border-color: rgba(0, 255, 192, 0.4);
+      }
+      .mobile-menu-toggle span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: #006644;
+        border-radius: 2px;
+        transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .mobile-menu-toggle.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+        background: #00ffc0;
+      }
+      .mobile-menu-toggle.open span:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+      .mobile-menu-toggle.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+        background: #00ffc0;
+      }
+
+      /* Mobile nav overlay */
+      .mobile-nav-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 2500;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+      }
+      .mobile-nav-overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      /* Mobile nav drawer */
+      .mobile-nav-drawer {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(280px, 85vw);
+        height: 100vh;
+        z-index: 2600;
+        background: rgba(0, 12, 8, 0.97);
+        border-right: 1px solid rgba(0, 100, 70, 0.35);
+        transform: translateX(-100%);
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        overflow-y: auto;
+        padding: 80px 0 40px 0;
+        flex-direction: column;
+      }
+      .mobile-nav-drawer.open {
+        transform: translateX(0);
+      }
+
+      .mobile-nav-header {
+        padding: 0 28px 24px 28px;
+        border-bottom: 1px solid rgba(0, 255, 192, 0.1);
+        margin-bottom: 12px;
+      }
+      .mobile-nav-header p {
+        font-size: 0.6rem;
+        color: #00ffc0;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        opacity: 0.6;
+        margin-bottom: 4px;
+      }
+      .mobile-nav-header h3 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .mobile-nav-links {
+        display: flex;
+        flex-direction: column;
+        padding: 0 16px;
+        gap: 4px;
+      }
+      .mobile-nav-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: #ccc;
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-weight: 500;
+        transition: all 0.25s ease;
+        border: 1px solid transparent;
+        cursor: pointer;
+        background: none;
+        width: 100%;
+        text-align: left;
+      }
+      .mobile-nav-link i {
+        font-size: 0.9rem;
+        color: #006644;
+        width: 18px;
+        text-align: center;
+        flex-shrink: 0;
+        transition: color 0.25s ease;
+      }
+      .mobile-nav-link:hover {
+        background: rgba(0, 255, 192, 0.06);
+        border-color: rgba(0, 255, 192, 0.15);
+        color: #fff;
+      }
+      .mobile-nav-link:hover i {
+        color: #00ffc0;
+      }
+      .mobile-nav-link.active-link {
+        background: rgba(0, 255, 192, 0.08);
+        border-color: rgba(0, 255, 192, 0.2);
+        color: #00ffc0;
+      }
+      .mobile-nav-link.active-link i {
+        color: #00ffc0;
+      }
+
+      .mobile-nav-footer {
+        margin-top: auto;
+        padding: 24px 28px 0 28px;
+        border-top: 1px solid rgba(0, 255, 192, 0.1);
+        margin: 20px 16px 0 16px;
+      }
+      .mobile-nav-footer p {
+        font-size: 0.65rem;
+        color: #444;
+        letter-spacing: 1px;
+      }
+
+      @media (max-width: 768px) {
+        .mobile-menu-toggle {
+          display: flex;
+        }
+        .mobile-nav-drawer {
+          display: flex;
+        }
+        .mobile-nav-overlay {
+          display: block;
+        }
+      }
+
+      /* =============================================
+         SCROLL BAR
+         ============================================= */
+      .scroll-indicator-container {
+        position: fixed;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 4px;
+        height: 150px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        z-index: 2000;
+      }
+      .scroll-progress-bar {
+        width: 100%;
+        height: 0%;
+        background: #00ffc0;
+        box-shadow: 0 0 10px #00ffc0;
+        border-radius: 10px;
+        transition: height 0.1s linear;
+      }
+
+      /* =============================================
+         ВИДЕО ФОН
+         ============================================= */
+      .video-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1;
+      }
+      #bg-video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .video-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle,
+          rgba(0, 20, 15, 0.7) 0%,
+          rgba(0, 0, 0, 0.9) 100%
+        );
+      }
+
+      /* =============================================
+         СЕКЦИИ
+         ============================================= */
+      section {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 80px 20px;
+        position: relative;
+        scroll-margin-top: 80px;
+      }
+      section:last-of-type {
+        padding-bottom: 0;
+        margin-bottom: 0;
+      }
+
+      /* =============================================
+         HERO
+         ============================================= */
+      #hero {
+        transition:
+          transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 1s linear;
+      }
+      .hero-content {
+        text-align: center;
+        z-index: 1;
+      }
+      .tagline {
+        font-size: 1rem;
+        color: #00ffc0;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+      .main-title {
+        font-size: clamp(2.5rem, 8vw, 4.5rem);
+        font-weight: 900;
+        letter-spacing: -2px;
+        margin-bottom: 10px;
+        background: linear-gradient(to bottom, #ffffff 30%, #888888 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+        text-transform: uppercase;
+      }
+      .subtitle {
+        font-size: 1.2rem;
+        font-weight: 200;
+        color: #aaa;
+        margin-bottom: 10px;
+        letter-spacing: 2px;
+      }
+
+      /* =============================================
+         БУТОНИ
+         ============================================= */
+      .hero-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin: 40px auto;
+        width: 95%;
+        max-width: 1200px;
+      }
+      .cta-button {
+        text-decoration: none;
+        color: #00ffc0;
+        border: 1px solid rgba(0, 255, 192, 0.5);
+        padding: 15px 25px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        transition: all 0.3s ease;
+        min-width: 200px;
+        text-align: center;
+        display: inline-block;
+      }
+      .cta-button:hover {
+        background: #00ffc0;
+        color: #000000;
+        box-shadow: 0 0 50px rgba(0, 255, 192, 0.4);
+      }
+      .section-next-btn {
+        font-size: 0.7rem;
+        padding: 15px 35px;
+        border-color: rgba(255, 255, 255, 0.1);
+        color: #888;
+      }
+      .section-next-btn:hover {
+        background: transparent;
+        color: #00ffc0;
+        border-color: rgba(0, 255, 192, 0.3);
+        box-shadow: none;
+      }
+
+      /* Hide hero buttons on mobile (menu replaces them) */
+      @media (max-width: 768px) {
+        .hero-buttons {
+          display: none;
+        }
+      }
+
+      /* =============================================
+         МУЗИКАЛЕН ПЛЕЪР
+         ============================================= */
+      .music-wrapper {
+        position: fixed;
+        top: 30px;
+        right: 30px;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .mini-player {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 8px 18px;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        opacity: 0;
+        transform: translateX(10px);
+        transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+      }
+      .mini-player.visible {
+        opacity: 1;
+        transform: translateX(0);
+        pointer-events: auto;
+      }
+      #song-name {
+        font-size: 0.45rem;
+        color: #fff;
+        font-weight: 200;
+        letter-spacing: 1px;
+        white-space: nowrap;
+        border-right: 1px solid rgba(255, 255, 255, 0.2);
+        padding-right: 10px;
+      }
+      .controls-group {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .control-btn {
+        background: none;
+        border: none;
+        color: #fff;
+        cursor: pointer;
+        font-size: 0.7rem;
+        transition: 0.2s;
+      }
+      .control-btn:hover {
+        color: #00ffc0;
+      }
+      .music-toggle {
+        background: none;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+      }
+      .music-toggle:hover {
+        border-color: #00ffc0;
+        color: #00ffc0;
+        box-shadow: 0 0 15px rgba(0, 255, 192, 0.2);
+      }
+
+      /* =============================================
+         PORTFOLIO / SCIENTIFIC ARTICLES / CERTIFICATES
+         ============================================= */
+      #portfolio,
+      #scientific-articles,
+      #certificates {
+        background: transparent;
+        width: 100%;
+        z-index: 2;
+        scroll-margin: 20px;
+      }
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        max-width: 1200px;
+        width: 100%;
+        margin-top: 50px;
+      }
+      .scientific-articles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 3fr));
+        gap: 20px;
+        max-width: 1200px;
+        width: 100%;
+        margin-top: 50px;
+      }
+      /* Certificates grid */
+      .certificates-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        max-width: 1200px;
+        width: 100%;
+        margin-top: 50px;
+      }
+
+      .caricatures-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 35px;
+        max-width: 1200px;
+        width: 100%;
+        margin-top: 50px;
+      }
+
+      /* =============================================
+         КАРТИ (общи)
+         ============================================= */
+      .project-card {
+        background: rgba(10, 10, 10, 0.8);
+        padding: 40px;
+        border: 1px solid #1a1a1a;
+        position: relative;
+        cursor: pointer;
+        overflow: hidden;
+        border-radius: 8px;
+        transition: 0.3s;
+      }
+      .project-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 0;
+        background: #00ffc0;
+        transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .project-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        border-color: rgba(0, 255, 192, 0.3);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        background: rgba(0, 255, 192, 0.05);
+      }
+      .project-card:hover::before {
+        height: 100%;
+      }
+
+
+      /* =============================================
+         ABOUT ME СЕКЦИЯ
+         ============================================= */
+      /* Профилна снимка в about секцията */
+
+      .cv-link {
+        text-decoration: none;
+        color: inherit; 
+        transition: color 0.3s ease; 
+      }
+
+      /* Стил при посочване с курсора (Hover) */
+      .cv-link:hover {
+        color: #00ffc0; 
+        text-decoration: underline; 
+      }
+
+      .about-photo {
+        width: 160px;
+        height: 180px;
+        border-radius: 20%;
+        object-fit: cover;
+        border: 0.5px solid #222;
+        display: block;
+        margin: 0 auto 18px auto;
+        transition:
+          transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+          border-color 0.3s ease,
+          box-shadow 0.35s ease;
+        cursor: default;
+      }
+
+      .about-photo:hover {
+        transform: scale(1.2);
+        border-color: #00ffc0;
+        box-shadow:
+          0 0 0 2px rgba(0, 255, 192, 0.18),
+          0 0 18px rgba(0, 255, 192, 0.5),
+          0 0 36px rgba(0, 255, 192, 0.18);
+      }
+         
+      #about {
+        background: transparent;
+        min-height: 100vh;
+        padding: 100px 40px;
+        align-items: center;
+        justify-content: center;
+        scroll-margin: 20px;
+      }
+
+      .about-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 220px;
+        gap: 60px;
+        max-width: 1100px;
+        width: 100%;
+        margin: 0 auto;
+        align-items: center;
+      }
+
+      .about-text {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .about-label {
+        font-size: 0.78rem;
+        color: #00ffc0;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        opacity: 0.75;
+      }
+
+      .about-heading {
+        font-size: clamp(3rem, 5vw, 3.2rem);
+        font-weight: 900;
+        letter-spacing: -1px;
+        background: linear-gradient(to bottom, #ffffff 30%, #888888 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-transform: uppercase;
+        line-height: 1.05;
+        margin-top: 4px;
+      }
+
+      .about-sub {
+        font-size: 0.98rem;
+        color: #00ffc0;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        opacity: 0.75;
+        margin-top: -10px;
+      }
+
+      .about-block {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        background: rgba(10, 10, 10, 0.75);
+        border: 1px solid #1c1c1c;
+        border-left: 3px solid rgba(0, 255, 192, 0.35);
+        border-radius: 8px;
+        padding: 18px 22px;
+        transition: border-left-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+      }
+
+      .about-block:hover {
+        border-left-color: #00ffc0;
+        background: rgba(0, 255, 192, 0.04);
+        transform: translateX(4px);
+      }
+
+      .about-block__icon {
+        font-size: 1.3rem;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      .about-block strong {
+        display: block;
+        font-size: 0.98rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #00ffc0;
+        margin-bottom: 6px;
+      }
+
+      .about-block p {
+        font-size: 1rem;
+        color: #fff;
+        line-height: 1.2;
+        margin: 0;
+      }
+
+      .about-skills {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .skills-title {
+        font-size: 0.9rem;
+        letter-spacing: 3px;
+        color: #00ffc0;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        text-align: center;
+      }
+
+      .skills-icons {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        width: 100%;
+      }
+
+      .skill-icon {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        cursor: default;
+      }
+
+      .skill-icon__circle {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: rgba(8, 8, 8, 0.95);
+        border: 1.5px solid #222;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+          border-color 0.3s ease,
+          box-shadow 0.35s ease,
+          background 0.3s ease;
+      }
+
+      .skill-icon:hover .skill-icon__circle {
+        transform: scale(1.1);
+        border-color: #00ffc0;
+        box-shadow:
+          0 0 0 2px rgba(0, 255, 192, 0.18),
+          0 0 18px rgba(0, 255, 192, 0.5),
+          0 0 36px rgba(0, 255, 192, 0.18);
+        background: rgba(0, 18, 12, 0.98);
+      }
+
+      .skill-icon span {
+        font-size: 0.77rem;
+        letter-spacing: 1px;
+        color: #00ffc0;
+        text-transform: uppercase;
+        transition: color 0.3s ease;
+        white-space: nowrap;
+      }
+
+      .skill-icon:hover span {
+        color: #00ffc0;
+      }
+
+      @media (max-width: 900px) {
+        .about-wrapper {
+          grid-template-columns: 1fr;
+          gap: 48px;
+        }
+        .about-skills { order: +1; }
+        .skills-icons {
+          grid-template-columns: repeat(4, 1fr);
+          max-width: 380px;
+          margin: 0 auto;
+        }
+      }
+
+      @media (max-width: 560px) {
+        #about { padding: 80px 20px; }
+        .skills-icons { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .skill-icon__circle { width: 48px; height: 48px; }
+        .skill-icon:hover .skill-icon__circle { transform: scale(1.2); }
+        .about-block { padding: 14px 16px; }
+      }
+
+      @media (max-width: 380px) {
+        .skills-icons { grid-template-columns: repeat(3, 1fr); }
+      }
+
+
+
+      /* =============================================
+         CERTIFICATE CARD
+         ============================================= */
+
+
+      .cert-card {
+        background: rgba(10, 10, 10, 0.85);
+        border: 1px solid #1a1a1a;
+        border-radius: 8px;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+
+      /* Background image — blurred */
+      .cert-card__bg {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.65);
+        transform: scale(1.06); /* hides blur edges */
+        transition:
+          filter 0.4s ease,
+          transform 0.4s ease;
+      }
+      .cert-card:hover .cert-card__bg {
+        filter: blur(0.2px) brightness(0.95);
+        transform: scale(1.08);
+      }
+
+      /* Teal left accent — same as project-card */
+      .cert-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 0;
+        background: #00ffc0;
+        transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 2;
+      }
+      .cert-card:hover::before {
+        height: 100%;
+      }
+
+      .cert-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        border-color: rgba(0, 255, 192, 0.35);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+      }
+
+      /* Text overlay */
+      .cert-card__body {
+        position: relative;
+        z-index: 1;
+        padding: 24px 28px;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.92) 0%,
+          rgba(0, 0, 0, 0.6) 60%,
+          transparent 100%
+        );
+      }
+      .cert-card__title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 6px;
+        line-height: 1.3;
+      }
+      .cert-card__issuer {
+        font-size: 0.75rem;
+        color: #00ffc0;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      /* "Click to view" hint */
+      .cert-card__hint {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 2;
+        font-size: 0.65rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.45);
+        background: rgba(0, 0, 0, 0.45);
+        padding: 4px 10px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        opacity: 0;
+        transform: translateY(-4px);
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+        pointer-events: none;
+      }
+      .cert-card:hover .cert-card__hint {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Placeholder card (no image yet) */
+      .cert-card--placeholder {
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 40px 28px;
+        cursor: default;
+      }
+      .cert-card--placeholder:hover {
+        transform: none;
+        border-color: #1a1a1a;
+        box-shadow: none;
+      }
+      .cert-card--placeholder::before {
+        display: none;
+      }
+      .cert-card--placeholder .cert-card__bg {
+        filter: blur(0) brightness(0.08);
+      }
+      .cert-card--placeholder .cert-card__body {
+        background: none;
+        padding: 0;
+        text-align: center;
+      }
+      .cert-card--placeholder .cert-card__title {
+        color: #666;
+        font-size: 0.9rem;
+      }
+      .cert-card--placeholder .cert-card__issuer {
+        color: #444;
+      }
+
+
+      /* =============================================
+         LIGHTBOX
+         ============================================= */
+      .lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(0, 0, 0, 0.92);
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        cursor: zoom-out;
+      }
+      .lightbox.active {
+        display: flex;
+      }
+
+      .lightbox__inner {
+        position: relative;
+        max-width: min(90vw, 1100px);
+        max-height: 90vh;
+        cursor: default;
+      }
+
+      .lightbox__img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 86vh;
+        object-fit: contain;
+        border-radius: 6px;
+        box-shadow: 0 0 60px rgba(0, 255, 192, 0.15);
+        user-select: none;
+      }
+
+      .lightbox__close {
+        position: absolute;
+        top: -14px;
+        right: -14px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #00ffc0;
+        border: none;
+        color: #000;
+        font-size: 1.1rem;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 20px rgba(0, 255, 192, 0.5);
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease;
+        z-index: 10;
+      }
+      .lightbox__close:hover {
+        transform: scale(1.15) rotate(90deg);
+        background: #fff;
+      }
+
+      .lightbox__caption {
+        text-align: center;
+        margin-top: 12px;
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.55);
+        letter-spacing: 1px;
+      }
+
+      /* =============================================
+         CONTACT CARDS
+         ============================================= */
+      .contact-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        border: 1px solid rgba(0, 255, 192, 0.1);
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.3s ease;
+      }
+
+      /* =============================================
+         REVEAL АНИМАЦИИ
+         ============================================= */
+      .reveal-element {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal-element.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* =============================================
+         SECTION TITLE
+         ============================================= */
+      .section-title {
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+        margin-bottom: 50px;
+        text-align: center;
+      }
+
+      /* =============================================
+         EXPERIENCE
+         ============================================= */
+      #experience {
+        background: transparent;
+      }
+      .experience-grid {
+        grid-template-columns: 1fr;
+        max-width: 900px;
+        margin: 0 auto;
+        width: 100%;
+        text-align: left;
+      }
+      .experience-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+      }
+
+      /* =============================================
+         CONTACT
+         ============================================= */
+      #contact {
+        background: transparent;
+        padding: 180px 0 100px 0;
+        scroll-margin: -3rem;
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        max-width: 900px;
+        margin: 0 auto;
+        gap: 20px;
+        width: 100%;
+      }
+
+      /* =============================================
+         SOCIAL ICONS
+         ============================================= */
+      .social-icons-container {
+        text-align: right;
+        display: flex;
+        gap: 15px;
+        justify-content: flex-end;
+        align-items: center;
+      }
+      .social-icon {
+        color: #fff;
+        text-decoration: none;
+        font-size: 1.5rem;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: inline-block;
+      }
+      .social-icon:hover {
+        color: #00ffc0;
+        transform: translateY(-5px) scale(1.5);
+        text-shadow: 0 0 15px rgba(0, 255, 192, 0.6);
+      }
+
+      /* =============================================
+         CV SECTION
+         ============================================= */
+      #cv-section {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        min-height: auto;
+        margin: 0 auto;
+        padding: 0;
+      }
+      .interactive-cv-container {
+        position: relative;
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+        aspect-ratio: 3 / 2;
+        background: url("nobgimg1.png") no-repeat center center;
+        background-size: contain;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .action-middle-btn {
+        transform: translateY(20px);
+        text-decoration: none;
+        color: #00ffc0;
+        border: 1px solid rgba(0, 255, 192, 0.5);
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-radius: 50px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        transition: all 0.3s ease;
+        z-index: 10;
+        white-space: nowrap;
+        padding: clamp(15px, 1.5vw, 20px) clamp(20px, 3vw, 50px);
+        font-size: clamp(0.7rem, 2vw, 1rem);
+        margin: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .action-middle-btn:hover {
+        background: #00ffc0;
+        color: #000;
+        transform: scale(1.1);
+        box-shadow: 0 0 30px rgba(0, 255, 192, 0.6);
+      }
+        .back-to-top-btn {
+        color: #a5a1a1;
+        text-decoration: none;
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        border: 1px solid rgba(165, 161, 161, 0.3);
+        padding: 15px 35px;
+        border-radius: 50px;
+        transition: 0.3s;
+        display: inline-block;
+      }
+      .back-to-top-btn:hover {
+        border-color: #00ffc0;
+        color: #00ffc0;
+        background: transparent;
+        box-shadow: 0 0 15px rgba(0, 255, 192, 0.2);
+      }
+
+      /* =============================================
+         RESPONSIVE
+         ============================================= */
+      @media (max-width: 768px) {
+        #experience {
+          padding: 50px 20px;
+        }
+        #experience h2,
+        #contact h2,
+        #scientific-articles h2,
+        #certificates h2 {
+          text-align: center;
+          font-size: 1.8rem;
+          margin-bottom: 30px;
+          width: 100%;
+        }
+        .experience-card {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 20px;
+          gap: 10px;
+        }
+        .experience-card div:last-child {
+          text-align: left;
+          min-width: auto;
+          margin-top: 5px;
+        }
+        .cta-button {
+          width: 100%;
+          max-width: 250px;
+          box-sizing: border-box;
+        }
+        #contact {
+          padding: 80px 0 50px 0;
+        }
+        #contact .contact-grid {
+          padding: 0 20px;
+          gap: 15px;
+        }
+        #contact .contact-card {
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+          padding: 20px;
+          width: 100%;
+        }
+        #contact h3 {
+          font-size: 1.1rem;
+        }
+        #contact p {
+          font-size: 0.85rem;
+          word-break: break-all;
+        }
+        #contact h2 {
+          font-size: 1.6rem;
+          margin-bottom: 30px;
+        }
+        .cert-card {
+          min-height: 180px;
+        }
+      }
+      @media (max-width: 600px) {
+        .experience-card {
+          flex-direction: column;
+          align-items: flex-start;
+          text-align: left;
+          gap: 10px;
+          padding: 20px;
+        }
+      }
+      @media (max-width: 480px) {
+        .interactive-cv-container {
+          width: 95vw;
+        }
+        .action-middle-btn {
+          letter-spacing: 1px;
+        }
+      }
+      @media (max-width: 400px) {
+        #contact .contact-card {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        #contact .contact-card div:last-child {
+          text-align: left;
+          justify-content: flex-start;
+          margin-top: 10px;
+        }
+      }
+      /* Easter Egg Стил */
+      .easter-egg-cpu {
+        margin-top: 50px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 1; /* Лека прозрачност за по-добър изглед */
+      }
+
+      /* Уверяваме се, че моделът не пречи на скролването на менюто */
+      model-viewer {
+        outline: none;
+        --poster-color: transparent;
+      }
+
+      /* Ако искаш да си напълно сигурен, че няма да се появи случайно на десктоп */
+      @media (min-width: 769px) {
+        .easter-egg-cpu {
+          display: none !important;
+        }
+      }
+
+    footer {
+    position: fixed; /* Фиксира го на екрана, независимо от скрола */
+    bottom: 20px;    /* Разстояние от дъното */
+    left: 20px;      /* Разстояние от ляво */
+    z-index: 1000;   /* Да е над другите елементи */
+    
+    display: flex;
+    align-items: center;
+    gap: 10px;       /* Разстояние между двете заглавия */
+    
+    font-size: 0.5rem;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.5); /* Полупрозрачно бяло за елегантност */
+    font-weight: 500;
+    text-transform: uppercase;
+    pointer-events: none; /* Да не пречи на кликането по други елементи */
+    }
+
+    /* Оформяне на разделителя между текстовете */
+    footer span.divider {
+    width: 1px;
+    height: 12px;
+    background-color: rgba(0, 255, 192, 0.4); /* Зелен акцент */
+    }
+
+    /* На мобилни устройства можем да намалим малко размера, за да не пречи */
+    @media (max-width: 768px) {
+    footer {
+        font-size: 0.55rem;
+        bottom: 15px;
+        left: 15px;
+    }
+    }
+    </style>
+  </head>
+  <body>
+
+    <!-- =============================================
+         MOBILE HAMBURGER MENU
+         ============================================= -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Отвори меню" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    
+
+    <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Мобилна навигация">
+      <div class="mobile-nav-header">
+        <p>МОЕТО ПОРТФОЛИО</p>
+        <h3>НАВИГАЦИЯ</h3>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="#hero" class="mobile-nav-link" data-target="hero">
+          <i class="fas fa-box-open"></i> 3D модел
+        </a>
+        <a href="#about" class="mobile-nav-link" data-target="about">
+          <i class="fas fa-user"></i> За мен
+        </a>
+        <a href="#portfolio" class="mobile-nav-link" data-target="portfolio">
+          <i class="fas fa-code"></i> Разгледай проекти
+        </a>
+        <a href="#scientific-articles" class="mobile-nav-link" data-target="scientific-articles">
+          <i class="fas fa-flask"></i> Научни статии
+        </a>
+        <a href="#lectures" class="mobile-nav-link" data-target="lectures">
+          <i class="fas fa-chalkboard-teacher"></i> Лекции
+        </a>
+        <a href="#certificates" class="mobile-nav-link" data-target="certificates">
+          <i class="fas fa-certificate"></i> Сертификати
+        </a>
+        <a href="#caricatures" class="mobile-nav-link" data-target="caricatures">
+          <i class="fas fa-paint-brush"></i> Карикатури
+        </a>
+        <a href="#experience" class="mobile-nav-link" data-target="experience">
+          <i class="fas fa-briefcase"></i> Професионален опит
+        </a>
+        <a href="#contact" class="mobile-nav-link" data-target="contact">
+          <i class="fas fa-envelope"></i> Контакти
+        </a>
+        <a href="#cv-section" class="mobile-nav-link active-link" data-target="cv-section">
+          <i class="fas fa-file-pdf"></i> Автобиография
+        </a>
+      </div>
+      <div class="mobile-nav-footer">
+        <p>© 2026 МАРТИН МИНЧЕВ</p>
+      </div>
+    </nav>
+
+    <!-- SCROLL PROGRESS BAR -->
+    <div class="scroll-indicator-container">
+      <div class="scroll-progress-bar" id="scrollProgress"></div>
+    </div>
+
+    <!-- МУЗИКАЛЕН ПЛЕЪР -->
+    <div class="music-wrapper">
+      <div class="mini-player" id="miniPlayer">
+        <div id="song-name">Изберете песен</div>
+        <div class="controls-group">
+          <button class="control-btn" id="prevBtn" aria-label="Предишна писта">
+            ⏮
+          </button>
+          <button
+            class="control-btn"
+            id="playPauseBtn"
+            aria-label="Пусни / Пауза"
+          >
+            ▶
+          </button>
+          <button class="control-btn" id="nextBtn" aria-label="Следваща писта">
+            ⏭
+          </button>
+        </div>
+      </div>
+      <button class="music-toggle" id="mainNote" aria-label="Музикален плеър">
+        🎵
+      </button>
+    </div>
+
+    <audio id="audio-player"></audio>
+
+    <!-- ВИДЕО ФОН -->
+    <div class="video-background">
+      <video id="bg-video" autoplay loop muted playsinline>
+        <source
+          src="bg2.mp4"
+          type="video/mp4"
+        />
+      </video>
+      <div class="video-overlay"></div>
+    </div>
+    
+
+    <!-- LIGHTBOX -->
+    <div
+      class="lightbox"
+      id="certLightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Преглед на сертификат"
+    >
+      <div class="lightbox__inner" id="certLightboxInner">
+        <button
+          class="lightbox__close"
+          id="certLightboxClose"
+          aria-label="Затвори"
+        >
+          &times;
+        </button>
+        <img
+          class="lightbox__img"
+          id="certLightboxImg"
+          src=""
+          alt="Сертификат"
+        />
+        <p class="lightbox__caption" id="certLightboxCaption"></p>
+      </div>
+    </div>
+
+    <!-- =============================================
+         HERO СЕКЦИЯ
+         ============================================= -->
+    <section id="hero">
+      <div class="hero-content">
+        <p class="tagline">ПРЕВРЪЩАМ ВАШИТЕ ИДЕИ В РАБОТЕЩ КОД</p>
+        <h1 class="main-title">МАРТИН МИНЧЕВ</h1>
+        <h2 class="subtitle">FULL-STACK DEVELOPER | СОФТУЕРЕН ИНЖЕНЕР | ПРЕПОДАВАТЕЛ</h2>
+        
+        <!-- =============================================
+         3D MODEL
+         ============================================= -->
+        
+        <div class="easter-egg-cpu">
+          <model-viewer 
+            src="robot.glb"
+            autoplay 
+            animation-name="Hello"
+            alt="3D Processor Model" 
+            auto-rotate 
+            camera-controls 
+            disable-zoom 
+            shadow-intensity="0.9"
+            style="width: 100%; height: 250px;">
+          </model-viewer>
+        </div>
+      </nav>
+    </div>
+
+        <div class="hero-buttons">
+            <a 
+            href="#about" 
+            class="cta-button hero-nav-btn" 
+            data-target="about">За мен</a
+            >
+
+          <a
+            href="#portfolio"
+            class="cta-button hero-nav-btn"
+            data-target="portfolio"
+            >Разгледай поекти</a
+          >
+          <a
+            href="#scientific-articles"
+            class="cta-button hero-nav-btn"
+            data-target="scientific-articles"
+            >Научни статии</a
+          >
+          <a
+            href="#lectures"
+            class="cta-button hero-nav-btn"
+            data-target="lectures"
+            >Лекции</a
+          >
+          <a
+            href="#certificates"
+            class="cta-button hero-nav-btn"
+            data-target="certificates"
+            >Сертификати</a
+          >
+          <a
+            href="#caricatures"
+            class="cta-button hero-nav-btn"
+            data-target="caricatures"
+            >Карикатури</a
+          >
+          <a
+            href="#experience"
+            class="cta-button hero-nav-btn"
+            data-target="experience"
+            >Професионален опит</a
+          >
+          <a
+            href="#contact"
+            class="cta-button hero-nav-btn"
+            data-target="contact"
+            >Контакти</a
+          >
+           <a href="#cv-section" class="cta-button hero-nav-btn" data-target="cv-section" 
+           style="
+        box-shadow:
+          0 0 12px rgba(0, 255, 192, 0.55),
+          0 0 5px rgba(250, 249, 249, 0.946),
+          inset 0 0 10px rgb(25, 215, 167);
+        animation: pulse-glow 2.4s ease-in-out infinite;
+        ">Автобиография</a>
+        </div>
+      </div>
+    </section>
+
+
+
+        <!-- =============================================
+         ABOUT ME СЕКЦИЯ
+         ============================================= -->
+    <section id="about">
+      <div class="about-wrapper">
+
+        <!-- ЛЯВА КОЛОНА: текст -->
+        <div class="about-text">
+          <span class="about-label">ИНФОРМАЦИЯ ЗА МЕН</span>
+          <h2 class="about-heading">МАРТИН МИНЧЕВ</h2>
+          <p class="about-sub">Софтуерен инженер · Преподавател </p>
+
+          <div class="about-block">
+            <div>
+              <strong>Образование</strong>
+                <p>
+                  • <a href="https://romainrolland.org/2025/" class="cv-link">Езикова гимназия Ромен Ролан, <br>гр. Стара Загора - английски и френски</a>
+                  
+                  <br><br>
+                  
+                  • <a href="https://trakia-uni.bg/bg/admission/admission-after-secondary-education/specialties/software-engineering/" class="cv-link">Бакалавър в специалност „Софтуерно инженерство" -<br> 
+                  Професионално направление 4.6 „Информатика и компютърни науки",<br>
+                  Тракийски университет — Стара Загора.
+                  </a>
+                  <br><br>
+                  
+                  • <a href="https://trakia-uni.bg/bg/about-us/faculties/dipku/" class="cv-link">Следдипломна квалификация за учител по "Информатика и информационни технологии" -<br>
+                  Департамент за информация и повишаване на квалификацията на учителите към Тракийски университет </a>
+                </p>
+            </div>
+          </div>
+
+          <div class="about-block">
+            <div>
+              <strong>Мисия</strong>
+              <p>Вярвам, че с правилния подход всяко дете може да развие своя потенциал. Фокусирам се върху практическото приложение на знанията, за да дам на учениците увереността и уменията за тяхното развитие.</p>
+            </div>
+          </div>
+
+          <div class="about-block">
+            <div>
+              <strong>Опит</strong>
+              <p>Работя в образователната сфера от началото на висшето си образование — от Telerik Academy до летни преподавател по Роботика. Постоянно усъвършенствам уменията си, за да предлагам най-актуалните знания в IT индустрията.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ДЯСНА КОЛОНА: икони на езици -->
+        <div class="about-skills">
+
+           <img src="nobgimg0.png" alt="Мартин Минчев" class="about-photo" />
+          <div class="skills-title">ТЕХНОЛОГИИ</div>
+          <div class="skills-icons">
+
+            <div class="skill-icon" data-lang="Python">
+              <div class="skill-icon__circle">
+                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+                  <path fill="#3572A5" d="M24 3.5c-5.4 0-9.5 1.1-9.5 5.5v3h9.5v1H11c-4.4 0-7.5 2.6-7.5 9.5s3.1 9.5 7.5 9.5h2v-4c0-4.4 3.1-7.5 7.5-7.5h9.5c4.4 0 7.5-3.1 7.5-7.5V9c0-4.4-3.1-5.5-7.5-5.5H24zm-5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/>
+                  <path fill="#FFD43B" d="M35 44.5c4.4 0 7.5-1.1 7.5-5.5v-3H33v-1h13c4.4 0 7.5-2.6 7.5-9.5S50.4 16 46 16h-2v4c0 4.4-3.1 7.5-7.5 7.5H27c-4.4 0-7.5 3.1-7.5 7.5V39c0 4.4 3.1 5.5 7.5 5.5h8zm5-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+                </svg>
+              </div>
+              <span>Python</span>
+            </div>
+
+            <div class="skill-icon" data-lang="HTML5">
+              <div class="skill-icon__circle">
+                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+                  <path fill="#E44D26" d="M6 42 3 6h42l-3 36-18 5z"/>
+                  <path fill="#F16529" d="M24 41.5V10H39.5L37 38z"/>
+                  <path fill="#EBEBEB" d="M24 18h-8l.5 5.5H24V29h-7l-.5-5.5H24V18zm0 11h5.5l-.5 5.5-5 1.5v5.5l9-2.5 1-11H24v2zm0-11v5.5h8.5l-.5-5.5z"/>
+                  <path fill="#fff" d="M24 18v5.5h-7.5L16 18zm0 11h5l-.5 6.5-4.5 1.5z"/>
+                </svg>
+              </div>
+              <span>HTML</span>
+            </div>
+
+            <div class="skill-icon" data-lang="CSS3">
+              <div class="skill-icon__circle">
+                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+                  <path fill="#1572B6" d="M6 42 3 6h42l-3 36-18 5z"/>
+                  <path fill="#33A9DC" d="M24 41.5V10H39.5L37 38z"/>
+                  <path fill="#fff" d="M24 18H16l.5 5.5H24v5.5h-7.5L17 34l7 2v5.5l-9-2.5-1-11H24V18zm0 0v5.5h8.5l-.5-5.5zm0 11h5l-.5 7-4.5 1.5z"/>
+                  <path fill="#EBEBEB" d="M24 18v5.5h8.5l-.5-5.5zm0 11h5l-.5 7-4.5 1.5z"/>
+                </svg>
+              </div>
+              <span>CSS</span>
+            </div>
+
+            <div class="skill-icon" data-lang="JavaScript">
+              <div class="skill-icon__circle">
+                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+                  <path fill="#F7DF1E" d="M6 6h36v36H6z"/>
+                  <path d="M29.6 36.2c.7 1.1 1.6 1.9 3.2 1.9 1.4 0 2.2-.7 2.2-1.6 0-1.1-.9-1.5-2.4-2.1l-.8-.4c-2.4-1-4-2.3-4-5 0-2.5 1.9-4.4 4.9-4.4 2.1 0 3.6.7 4.7 2.6l-2.6 1.7c-.6-1-.8-1.8-2.1-1.8-1 0-1.6.6-1.6 1.4 0 1 .6 1.4 2 2l.8.4c2.8 1.2 4.4 2.5 4.4 5.2 0 3-2.4 4.7-5.5 4.7-3.1 0-5.1-1.5-6.1-3.4l2.9-1.7zm-12 .3c.5.9 1 1.7 2.1 1.7.9 0 1.5-.4 1.5-1.8V24.9h3.2v11.5c0 3-1.8 4.4-4.4 4.4-2.4 0-3.8-1.3-4.5-2.8l2.1-1.5z"/>
+                </svg>
+              </div>
+              <span>JS</span>
+            </div>
+
+            <div class="skill-icon" data-lang="C++">
+              <div class="skill-icon__circle">
+                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+                  <path fill="#00599C" d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4z"/>
+                  <path fill="#fff" d="M24 10c-7.7 0-14 6.3-14 14s6.3 14 14 14c3.9 0 7.4-1.6 10-4.1l-3-3c-1.8 1.8-4.3 3-7 3-5.5 0-10-4.5-10-10s4.5-10 10-10c2.7 0 5.2 1.1 7 3l3-3C31.4 11.6 27.9 10 24 10z"/>
+                  <path fill="#fff" d="M32 20h2v2h-2v2h-2v-2h-2v-2h2v-2h2zM38 20h2v2h-2v2h-2v-2h-2v-2h2v-2h2z"/>
+                </svg>
+              </div>
+              <span>C++</span>
+            </div>
+
+            <div class="skill-icon" data-lang="Arduino">
+              <div class="skill-icon__circle">
+                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+                  <path fill="#00979D" d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4z"/>
+                  <path fill="#fff" d="M15 22H9v4h6v-4zm24 0h-6v4h6v-4z"/>
+                  <path fill="#fff" d="M24 14c-5.5 0-10 4.5-10 10s4.5 10 10 10 10-4.5 10-10-4.5-10-10-10zm0 16c-3.3 0-6-2.7-6-6s2.7-6 6-6 6 2.7 6 6-2.7 6-6 6z"/>
+                  <path fill="#fff" d="M21 23h6v2h-6zM23 21h2v6h-2z"/>
+                </svg>
+              </div>
+              <span>Arduino</span>
+            </div>
+
+            <div class="skill-icon" data-lang="C#">
+              <div class="skill-icon__circle">
+                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+                  <path fill="#9B4F96" d="M22.9 3.4L5.6 13.4c-1 .6-1.6 1.6-1.6 2.8v19.6c0 1.2.6 2.2 1.6 2.8l17.3 10c1 .6 2.2.6 3.2 0l17.3-10c1-.6 1.6-1.6 1.6-2.8V16.2c0-1.2-.6-2.2-1.6-2.8L26.1 3.4c-1-.6-2.2-.6-3.2 0z"/>
+                  <path fill="#fff" d="M24 13c-6.1 0-11 4.9-11 11s4.9 11 11 11c3.1 0 5.9-1.3 7.9-3.3l-2.8-2.8C27.8 30.5 26 31 24 31c-3.9 0-7-3.1-7-7s3.1-7 7-7c1.9 0 3.7.8 5 2l2.8-2.8C29.9 14.3 27.1 13 24 13zM32 22v-2h-2v-2h-2v2h-2v2h2v2h2v-2zM38 22v-2h-2v-2h-2v2h-2v2h2v2h2v-2z"/>
+                </svg>
+              </div>
+              <span>C#</span>
+            </div>
+
+            <div class="skill-icon" data-lang="Java">
+              <div class="skill-icon__circle">
+                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+                  <path fill="#F89820" d="M19.1 34.9s-1.4.8.9 1.1c2.8.3 4.2.3 7.3-.3 0 0 .8.5 1.9 1-6.7 2.9-15.2-.2-10.1-1.8z"/>
+                  <path fill="#F89820" d="M18.3 31.2s-1.5 1.1.8 1.3c3 .3 5.3.3 9.3-.5 0 0 .6.6 1.5.9-8.2 2.4-17.4.2-11.6-1.7z"/>
+                  <path fill="#EA6119" d="M24.1 22.1c1.7 1.9-.4 3.6-.4 3.6s4.2-2.2 2.3-5c-1.8-2.6-3.2-3.9 4.3-8.4 0 0-11.7 2.9-6.2 9.8z"/>
+                  <path fill="#F89820" d="M31.9 37.7s1 .8-1.1 1.5c-4 1.2-16.6 1.5-20.1.1-1.3-.6 1.1-1.4 1.8-1.5.8-.2 1.2-.2 1.2-.2-1.4-1-9.1 1.9-3.9 2.8 14.1 2.3 25.7-1 22.1-2.7z"/>
+                  <path fill="#F89820" d="M19.7 27.3s-6.4 1.5-2.3 2.1c1.8.3 5.3.2 8.6-.1 2.7-.2 5.4-.7 5.4-.7s-.9.4-1.6.8c-6.4 1.7-18.8.9-15.2-.8 3-1.4 5.1-1.3 5.1-1.3z"/>
+                  <path fill="#EA6119" d="M28.9 32.7c6.5-3.4 3.5-6.6 1.4-6.2-.5.1-.7.2-.7.2s.2-.3.6-.4c4.3-1.5 7.6 4.5-1.3 6.9 0 0 .1-.1 0-.5z"/>
+                  <path fill="#EA6119" d="M22 4s3.7 3.7-3.5 9.4c-5.7 4.5-1.3 7.1 0 10-3.3-3-5.8-5.6-4.1-8 2.3-3.5 8.9-5.2 7.6-11.4z"/>
+                  <path fill="#F89820" d="M20.3 43c6.2.4 15.8-.2 16-.3 0 0-1.7 1-5.6 1.4-5.6.6-12.7.5-16.9-.3 0 0 .8-.7 6.5-.8z"/>
+                </svg>
+              </div>
+              <span>Java</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <div style="text-align: center; margin-top: 40px">
+        <a
+          href="#portfolio"
+          class="reveal-element cta-button section-next-btn"
+          >ВИЖ ПРОЕКТИ ↓</a
+        >
+      </div>
+    </section>
+
+    <!-- =============================================
+         PORTFOLIO СЕКЦИЯ
+         ============================================= -->
+    <section id="portfolio">
+      <h2 class="section-title reveal-element">ИЗБРАНИ ПРОЕКТИ</h2>
+
+      <div class="portfolio-grid">
+        <div class="project-card reveal-element">
+          <a
+            href="https://mateo21.netlify.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: none; color: inherit; display: block"
+          >
+            <h3>Езиков център "МАТЕО-21"</h3>
+            <p style="margin-top: 10px">
+              Цялостно уеб решение за Езиков център „МАТЕО-21", включващо
+              адаптивен дизайн за представяне на образователни услуги.
+            </p>
+          </a>
+        </div>
+
+
+        <div class="project-card reveal-element">
+          <a
+            href="https://compax-businesscard.netlify.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: none; color: inherit; display: block"
+          >
+            <h3>КОМПАКС АД - КОНТАКТИ</h3>
+            <p style="margin-top: 10px">
+              Модерно решение за дигитално представяне и клиентска свързаност за
+              индустриалния лидер „КОМПАКС-АД".
+            </p>
+          </a>
+        </div>
+
+
+        <div class="project-card reveal-element">
+          <a
+            href="https://jtk-contact.netlify.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: none; color: inherit; display: block"
+          >
+            <h3>Живко Кънев - Електронна визитка</h3>
+            <p style="margin-top: 10px">
+              Дигитална визитка на електротехник, която предоставя бърз достъп до неговите контакти, 
+              уебсайт и възможност за директно запазване на данните му чрез QR код.
+            </p>
+          </a>
+        </div>
+
+
+        <div class="project-card reveal-element">
+          <a
+            href="https://minchevcodeltd.netlify.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: none; color: inherit; display: block"
+          >
+            <h3>Мартин Минчев - Електронна визитка</h3>
+            <p style="margin-top: 10px">
+              Моята дигитална визитка, която предоставя бърз достъп до моите контакти, 
+              уебсайт и възможност за директно запазване на данните ми чрез QR код.
+            </p>
+          </a>
+        </div>
+
+        
+        <div class="project-card reveal-element">
+          <a
+            href="https://marti-i-rali.netlify.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: none; color: inherit; display: block"
+          >
+            <h3>Музикална платформа</h3>
+            <p style="margin-top: 10px">
+              Интерактивно музикално уеб приложение с динамичен плеър и
+              адаптивен дизайн, вдъхновен от интерфейса на Spotify.
+            </p>
+          </a>
+        </div>
+
+
+        <div class="project-card reveal-element">
+          <a
+            href="https://cyberchecklist.netlify.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: none; color: inherit; display: block"
+          >
+            <h3>КИБЕРСИГУРНОСТ</h3>
+            <p style="margin-top: 10px">
+               Цялостно решение за финална проверка на киберсигурността, API защити и политики за минимални привилегии преди публикация.
+            </p>
+          </a>
+        </div>
+
+
+        <div class="project-card reveal-element">
+          <a
+            href="https://onlineshop-crm.netlify.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: none; color: inherit; display: block"
+          >
+            <h3>Моделиране и взаимовръзките в онлайн търговията</h3>
+            <p style="margin-top: 10px">
+               Онтология на Онлайн магазин (CRM диаграма & цялостна документация)
+            </p>
+          </a>
+        </div>
+
+
+        <div class="project-card reveal-element">
+          <a
+            href="https://github.com/MinchevCode/warrior_python_game/blob/main/image.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: none; color: inherit; display: block"
+          >
+            <h3>Магьосникът и рицарят - Python</h3>
+            <p style="margin-top: 10px">
+              Игра, която представя битката между рицаря и магьосника, написана на Python. 
+            </p>
+          </a>
+        </div>
+
+
+        <div class="project-card reveal-element">
+          <a
+            href="https://github.com/MinchevCode/space_shooter_python/blob/main/image.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: none; color: inherit; display: block"
+          >
+            <h3>Космическа арена - Python</h3>
+            <p style="margin-top: 10px">
+              Игра, която представя битката кометите и космическия ни кораб, написана на Python. 
+            </p>
+          </a>
+        </div>
+
+
+        <div class="project-card reveal-element">
+          <a
+            href="https://github.com/MinchevCode/car_racing_python_game/blob/main/car_racing_game/image.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: none; color: inherit; display: block"
+          >
+            <h3>Състезание с коли - Python</h3>
+            <p style="margin-top: 10px">
+              Игра, която ви дава възможност да се състезавате с автомобил в градска среда, написана на Python. 
+            </p>
+          </a>
+        </div>
+
+
+        <div class="project-card reveal-element">
+          <a
+            href="https://github.com/MinchevCode/jumpy_game/blob/main/image.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: none; color: inherit; display: block"
+          >
+            <h3>Jumpy игра - Python</h3>
+            <p style="margin-top: 10px">
+              Игра, която ви дава възможност да изпробвате уменията си във въздуха, написана на Python. 
+            </p>
+          </a>
+        </div>
+
+
+        <div class="project-card reveal-element">
+          <a
+            href="https://github.com/MinchevCode/pong_game_python/blob/main/image.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: none; color: inherit; display: block"
+          >
+            <h3>Тетрис игра - Python</h3>
+            <p style="margin-top: 10px">
+              Игра, която ви дава възможност да изпробвате уменията на тетрис, написана на Python. 
+            </p>
+          </a>
+        </div>
+
+        <div class="project-card reveal-element">
+          <a
+            href="https://github.com/MinchevCode/cookie_clicker_python/blob/main/image.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: none; color: inherit; display: block"
+          >
+            <h3>Cookie Clicker - Python</h3>
+            <p style="margin-top: 10px">
+              Тествай възможностите за кликове с този проект, написан на Python. 
+            </p>
+          </a>
+        </div>
+
+        <div class="project-card reveal-element">
+          <a
+            href="https://github.com/MinchevCode/mouse_moving_bot_python/blob/main/mouse_moving_bot/BOT.py"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: none; color: inherit; display: block"
+          >
+            <h3>Агент, който автоматично премества вашия курсор - Python</h3>
+            <p style="margin-top: 10px">
+              Агент, специално създаден за дните, в които трябва просто да си активен в мрежата, написан на Python. 
+            </p>
+          </a>
+        </div>
+
+
+      </div>
+      <div style="text-align: center; margin-top: 40px">
+        <a
+          href="#scientific-articles"
+          class="reveal-element cta-button section-next-btn"
+          >ВИЖ НАУЧНИ СТАТИИ ↓</a
+        >
+      </div>
+    </section>
+
+    <!-- =============================================
+         НАУЧНИ СТАТИИ СЕКЦИЯ
+         ============================================= -->
+    <section id="scientific-articles">
+      <h2 class="section-title reveal-element">НАУЧНИ СТАТИИ</h2>
+      <div class="scientific-articles-grid">
+        <div class="project-card reveal-element">
+          <h3>Очаква се скоро</h3>
+          <p>Статията е в процес на подготовка.</p>
+        </div>
+        <div class="project-card reveal-element">
+          <h3>Очаква се скоро</h3>
+          <p>Статията е в процес на подготовка.</p>
+        </div>
+        <div class="project-card reveal-element">
+          <h3>Очаква се скоро</h3>
+          <p>Статията е в процес на подготовка.</p>
+        </div>
+
+        
+      </div>
+
+      <br /><br />
+      <a href="#lectures" class="reveal-element cta-button section-next-btn"
+        >ВИЖ ЛЕКЦИИ ↓</a
+      >
+    </section>
+
+
+        <!-- =============================================
+         ЛЕКЦИИ СЕКЦИЯ
+         ============================================= -->
+    <section id="lectures">
+      <h2 class="section-title reveal-element">ЛЕКЦИИ</h2>
+      <div class="scientific-articles-grid">
+        <div class="project-card reveal-element">
+          <h3>Очаква се скоро</h3>
+          <p>Лекцията е в процес на подготовка.</p>
+        </div>
+        <div class="project-card reveal-element">
+          <h3>Очаква се скоро</h3>
+          <p>Лекцията е в процес на подготовка.</p>
+        </div>
+        <div class="project-card reveal-element">
+          <h3>Очаква се скоро</h3>
+          <p>Лекцията е в процес на подготовка.</p>
+        </div>
+  
+        
+      </div>
+
+      <br /><br />
+      <a href="#certificates" class="reveal-element cta-button section-next-btn"
+        >ВИЖ СЕРТИФИКАТИ ↓</a
+      >
+    </section>
+
+    <!-- =============================================
+         СЕРТИФИКАТИ СЕКЦИЯ
+         ============================================= -->
+    <section id="certificates">
+      <h2 class="section-title reveal-element">СЕРТИФИКАТИ</h2>
+
+      <div class="certificates-grid">
+
+<!-- DELF Сертификат за владеене на Френски език -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/DELF 1.jpg"
+          data-title="DELF Сертификат за владеене на Френски език"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат: DELF Сертификат за владеене на Френски език"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;certificates/DELF 1.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Сертификат за владеене на Френски език
+            </div>
+            <div class="cert-card__issuer">Френският институт в България</div>
+          </div>
+        </div>
+
+      
+        <!-- Omada Certified Network Administrator (OCNA) Wireless -->
+
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/cert1.png"
+          data-title="Omada Certified Network Administrator (OCNA) Wireless"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат: Omada Certified Network Administrator (OCNA) Wireless"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;certificates/cert1.png&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Omada Certified Network Administrator (OCNA) Wireless
+            </div>
+            <div class="cert-card__issuer">Omada by tp-link</div>
+          </div>
+        </div>
+
+
+        <!-- The National Round of Biobased Innovation Student`s Challenge - Bulgaria -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/Аграрен университет - Пловдив - 10 май 2024 година.jpg"
+          data-title="The National Round of Biobased Innovation Student`s Challenge - Bulgaria"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат: The National Round of Biobased Innovation Student`s Challenge - Bulgaria"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="
+              background-image: url(&quot;certificates/Аграрен университет - Пловдив - 10 май 2024 година.jpg&quot;);
+            "
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              The National Round of Biobased Innovation Student`s Challenge - Bulgaria
+            </div>
+            <div class="cert-card__issuer">
+              Agricultural Univesity - Plovdiv
+            </div>
+          </div>
+        </div>
+
+
+
+
+        <!-- ERASMUS + China, Zhuhai - Global Leadership Program – Bejing Institute of Technology 2026 -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/Bejing.jpg"
+          data-title="ERASMUS + China, Zhuhai - Global Leadership Program – Bejing Institute of Technology 2026"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат: ERASMUS + China, Zhuhai - Global Leadership Program – Bejing Institute of Technology 2026"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="
+              background-image: url(&quot;certificates/Bejing.jpg&quot;);
+            "
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              ERASMUS + China, Zhuhai - Global Leadership Program – Bejing Institute of Technology 2026
+            </div>
+            <div class="cert-card__issuer">
+              Bejing Institute of Technology - Zhuhai, China
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ERASMUS + Spain --
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/spain.png"
+          data-title="ERASMUS + Romania Blended Intensive Course – 'Authenticity, an Important Element of the Preservation of the Romanian Village' 2025"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат: ERASMUS + Romania Blended Intensive Course – 'Authenticity, an Important Element of the Preservation of the Romanian Village' 2025"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="
+              background-image: url(&quot;certificates/spain.png&quot;);
+            "
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              ERASMUS + Romania Blended Intensive Course – 'Authenticity, an Important Element of the Preservation of the Romanian Village' 2025
+            </div>
+            <div class="cert-card__issuer">
+              University of Agronomic Science and Veterinary Medicine of Bucharest, ROMANIA
+            </div>
+          </div>
+        </div> -->
+
+
+        <!-- ERASMUS + Romania Blended Intensive Course – "Authenticity, an Important Element of the Preservation of the Romanian Village" 2025 -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/Romania1.jpg"
+          data-title="ERASMUS + Romania Blended Intensive Course – 'Authenticity, an Important Element of the Preservation of the Romanian Village' 2025"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат: ERASMUS + Romania Blended Intensive Course – 'Authenticity, an Important Element of the Preservation of the Romanian Village' 2025"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="
+              background-image: url(&quot;certificates/Romania1.jpg&quot;);
+            "
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              ERASMUS + Romania Blended Intensive Course – 'Authenticity, an Important Element of the Preservation of the Romanian Village' 2025
+            </div>
+            <div class="cert-card__issuer">
+              University of Agronomic Science and Veterinary Medicine of Bucharest, ROMANIA
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ERASMUS + Romania Blended Intensive Course – "Student`s Communicatio Session - 'International Perspectives on Rural Authenticity'" 2025 -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/Romania2.jpg"
+          data-title="ERASMUS + Romania Blended Intensive Course – 'Student`s Communicatio Session - International Perspectives on Rural Authenticity' 2025"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат: ERASMUS + Romania Blended Intensive Course – 'Student`s Communicatio Session - International Perspectives on Rural Authenticity' 2025"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="
+              background-image: url(&quot;certificates/Romania2.jpg&quot;);
+            "
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              ERASMUS + Romania Blended Intensive Course – 'Student`s Communicatio Session - International Perspectives on Rural Authenticity' 2025
+            </div>
+            <div class="cert-card__issuer">
+              University of Agronomic Science and Veterinary Medicine of Bucharest, ROMANIA
+            </div>
+          </div>
+        </div>
+
+
+                <!-- Leadership through personal development-->
+          <div
+            class="cert-card reveal-element"
+            data-img="certificates/Leadership through personal development.jpg"
+            data-title='ERASMUS + "Leadership through personal development" – Turkey 2024'
+            role="button"
+            tabindex="0"
+            aria-label='Виж сертификат: ERASMUS + "Leadership through personal development" – Turkey 2024'
+          >
+            <div class="cert-card__hint">Кликни за преглед</div>
+            <div
+              class="cert-card__bg"
+              style="background-image: url('certificates/Leadership through personal development.jpg')"
+            ></div>
+            <div class="cert-card__body">
+              <div class="cert-card__title">
+                ERASMUS + "Leadership through personal development" – Turkey 2024
+              </div>
+              <div class="cert-card__issuer">
+                University of Telecommunications and Post
+              </div>
+            </div>
+          </div>
+
+                <!-- ERASMUS+ Blended Intensive Course - Startup Camp One Health - Neu-Ulm University of Applied Sciences-->
+          <div
+            class="cert-card reveal-element"
+            data-img="certificates/Startup Camp One Health.jpg"
+            data-title='ERASMUS+ Blended Intensive Course - Startup Camp One Health'
+            role="button"
+            tabindex="0"
+            aria-label='Виж сертификат: ERASMUS+ Blended Intensive Course - Startup Camp One Health'
+          >
+            <div class="cert-card__hint">Кликни за преглед</div>
+            <div
+              class="cert-card__bg"
+              style="background-image: url('certificates/Startup Camp One Health.jpg')"
+            ></div>
+            <div class="cert-card__body">
+              <div class="cert-card__title">
+                ERASMUS+ Blended Intensive Course - Startup Camp One Health
+              </div>
+              <div class="cert-card__issuer">
+                Neu-Ulm University of Applied Sciences, Germany
+              </div>
+            </div>
+          </div>
+
+
+        <!-- Инкубатор за иновативни предприятия -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/cert4.png"
+          data-title="Инкубатор за иновативни предприятия"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат: Инкубатор за иновативни предприятия"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;certificates/cert4.png&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Инкубатор за иновативни предприятия
+            </div>
+            <div class="cert-card__issuer">
+              Сдружение "Асоциация за международно обществено развитие"
+            </div>
+          </div>
+        </div>
+
+        <!-- Сертификат за проведено обучение по програмиране на игри - ИТ Академия Стара Загора - 2023 година -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/lector0.jpg"
+          data-title="Сертификат за проведено обучение по програмиране на игри - ИТ Академия Стара Загора - 2023 година"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат: Сертификат за проведено обучение по програмиране на игри - ИТ Академия Стара Загора - 2023 година"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="
+              background-image: url(&quot;certificates/lector0.jpg&quot;);
+            "
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Сертификат за проведено обучение по програмиране на игри - ИТ Академия Стара Загора - 2023 година
+            </div>
+            <div class="cert-card__issuer">
+              "ИТ Академия" Стара Загора
+            </div>
+          </div>
+        </div>
+        
+        <!-- Сертификат за проведено обучение по Уеб програмиране - ИТ Академия Стара Загора - 2023 година -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/lector1.jpg"
+          data-title="Сертификат за проведено обучение по Уеб програмиране - ИТ Академия Стара Загора - 2023 година"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат: Сертификат за проведено обучение по Уеб програмиране - ИТ Академия Стара Загора - 2023 година"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="
+              background-image: url(&quot;certificates/lector1.jpg&quot;);
+            "
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Сертификат за проведено обучение по Уеб програмиране - ИТ Академия Стара Загора - 2023 година
+            </div>
+            <div class="cert-card__issuer">
+              "ИТ Академия" Стара Загора
+            </div>
+          </div>
+        </div>
+
+                <!-- Certificate for participation in HackAUBG 6.0 - American University in Bulgaria, Blagoevgrad, BG -->
+                <div
+          class="cert-card reveal-element"
+          data-img="certificates/HackAUBG - 31.03.2024 година.jpg"
+          data-title="Certificate for participation in HackAUBG 6.0"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат: Certificate for participation in HackAUBG 6.0"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="
+              background-image: url(&quot;certificates/HackAUBG - 31.03.2024 година.jpg&quot;);
+            "
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Certificate for participation in HackAUBG 6.0
+            </div>
+            <div class="cert-card__issuer">
+              American University in Bulgaria, Blagoevgrad, BG
+            </div>
+          </div>
+        </div>
+
+         <!-- Летен университет - Национални летни студентски игри 2024 година -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/cert2.jpg"
+          data-title="Летен университет - Национални летни студентски игри 2024 година"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат: Летен университет - Национални летни студентски игри 2024 година"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;certificates/cert2.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Летен университет - Национални летни студентски игри 2024 година
+            </div>
+            <div class="cert-card__issuer">
+              Национално представителство на Студентските съвети
+            </div>
+          </div>
+        </div>
+
+                 <!-- Летен университет - Национални летни студентски игри 2025 година -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/summer_uni_2025.jpg"
+          data-title="Летен университет - Национални летни студентски игри 2025 година"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат: Летен университет - Национални летни студентски игри 2025 година"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;certificates/summer_uni_2025.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Летен университет - Национални летни студентски игри 2025 година
+            </div>
+            <div class="cert-card__issuer">
+              Национално представителство на Студентските съвети
+            </div>
+          </div>
+        </div>
+
+        <!-- Зимен университет - Университетски зимни игри 2024 година -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/cert3.jpg"
+          data-title="Зимен университет - Университетски зимни игри 2024 година"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат: Зимен университет - Университетски зимни игри 2024 година"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;certificates/cert3.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Зимен университет - Университетски зимни игри 2024 година
+            </div>
+            <div class="cert-card__issuer">
+              Национално представителство на Студентските съвети
+            </div>
+          </div>
+        </div>
+
+
+         <!-- Грамота за отличен успех - Ромен Ролан - 2022 година -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/Romain Rolland.jpg"
+          data-title="Грамота за отличен успех - Ромен Ролан - 2022 година"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат:Грамота за отличен успех - Ромен Ролан - 2022 година"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;certificates/Romain Rolland.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Грамота за отличен успех - Ромен Ролан - 2022 година
+            </div>
+            <div class="cert-card__issuer">
+              Езикова гимназия "Ромен Ролан"
+            </div>
+          </div>
+        </div>
+
+
+         <!-- Обучение по ключови дигитални умения за дигитални компетентности 2020 година -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/digitalni_umeniq.jpg"
+          data-title="Обучение по ключови дигитални умения за дигитални компетентности 2020 година"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат:Обучение по ключови дигитални умения за дигитални компетентности 2020 година"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;certificates/digitalni_umeniq.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Обучение по ключови дигитални умения за дигитални компетентности 2020 година
+            </div>
+            <div class="cert-card__issuer">
+              МИНИСТЕРСТВО НА ОБРАЗОВАНИЕТО
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Студентски практики - Тракийски университет - 2023 година -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/studentski_praktiki2.jpg"
+          data-title="Студентски практики - Тракийски университет - 2023 година"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат:Студентски практики - Тракийски университет - 2023 година"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;certificates/studentski_praktiki2.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Студентски практики - Тракийски университет - 2023 година
+            </div>
+            <div class="cert-card__issuer">
+              МИНИСТЕРСТВО НА ОБРАЗОВАНИЕТО, ТРАКИЙСКИ УНИВЕРСИТЕТ
+            </div>
+          </div>
+        </div>
+
+        <!-- Грамота за научноизследователска дейност - 2023 година-->
+                <div
+          class="cert-card reveal-element"
+          data-img="certificates/nd_2023.jpg"
+          data-title="Грамотаза научноизследователска дейност - 2023 година"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат: Грамота за научноизследователска дейност - 2023 година"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="
+              background-image: url(&quot;certificates/nd_2023.jpg&quot;);
+            "
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Грамота  за научноизследователска дейност - 2023 година
+            </div>
+            <div class="cert-card__issuer">
+              Тракийски университет
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Грамота за научноизследователска дейност - 2024 година-->
+                <div
+          class="cert-card reveal-element"
+          data-img="certificates/nd_2024.jpg"
+          data-title="Грамотаза научноизследователска дейност - 2024 година"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат: Грамота за научноизследователска дейност - 2024 година"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="
+              background-image: url(&quot;certificates/nd_2024.jpg&quot;);
+            "
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Грамота  за научноизследователска дейност - 2024 година
+            </div>
+            <div class="cert-card__issuer">
+              Тракийски университет
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Обучение на тема "Взаимодействие с родителите - практики за благоденствие и устойчивост" - ДИПКУ към Тракийски университет-->
+                <div
+          class="cert-card reveal-element"
+          data-img="certificates/Департамент за информация и повишаване на квалификацията на учителите - СЕРТИФИКАТ I.png"
+          data-title="Обучение на тема 'Взаимодействие с родителите - практики за благоденствие и устойчивост' - ДИПКУ към Тракийски университет"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат: 'Взаимодействие с родителите - практики за благоденствие и устойчивост' - ДИПКУ към Тракийски университет'"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="
+              background-image: url(&quot;certificates/Департамент за информация и повишаване на квалификацията на учителите - СЕРТИФИКАТ I.png&quot;);
+            "
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Обучение на тема 'Взаимодействие с родителите - практики за благоденствие и устойчивост' - ДИПКУ към Тракийски университет
+            </div>
+            <div class="cert-card__issuer">
+              Департамент за информация и повишаване на квалификацията на учителите към Тракийски университет
+            </div>
+          </div>
+        </div>
+
+
+            <!-- Обучение на тема 'Преподаване за повишаване на четивната прамотност на учениците' - ДИПКУ към Тракийски университет -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/Департамент за информация и повишаване на квалификацията на учителите - СЕРТИФИКАТ II.png"
+          data-title="Обучение на тема 'Преподаване за повишаване на четивната прамотност на учениците' - ДИПКУ към Тракийски университет"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат:'Преподаване за повишаване на четивната прамотност на учениците' - ДИПКУ към Тракийски университет"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="
+              background-image: url(&quot;certificates/Департамент за информация и повишаване на квалификацията на учителите - СЕРТИФИКАТ II.png&quot;);
+            "
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Обучение на тема 'Преподаване за повишаване на четивната прамотност на учениците' - ДИПКУ към Тракийски университет
+            </div>
+            <div class="cert-card__issuer">
+              Департамент за информация и повишаване на квалификацията на учителите към Тракийски университет
+            </div>
+          </div>
+        </div>
+
+
+            <!-- Удостоверение за професионално обучение - Уеб технологии HTML & CSS -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/html_css.jpg"
+          data-title="Удостоверение за професионално обучение - Уеб технологии HTML & CSS"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат:'Удостоверение за професионално обучение - Уеб технологии HTML & CSS"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="
+              background-image: url(&quot;certificates/html_css.jpg&quot;);
+            "
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Удостоверение за професионално обучение - Уеб технологии HTML & CSS
+            </div>
+            <div class="cert-card__issuer">
+              Software University Bulgaria
+            </div>
+          </div>
+        </div>
+
+
+            <!-- Удостоверение за професионално обучение - Програмиране с JS Front-End -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/js_frontend.jpg"
+          data-title="Удостоверение за професионално обучение - Програмиране с JS Front-End"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат:'Удостоверение за професионално обучение - Програмиране с JS Front-End"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="
+              background-image: url(&quot;certificates/js_frontend.jpg&quot;);
+            "
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Удостоверение за професионално обучение - Програмиране с JS Front-End
+            </div>
+            <div class="cert-card__issuer">
+              Software University Bulgaria
+            </div>
+          </div>
+        </div>
+
+
+            <!-- Удостоверение за професионално обучение - Програмиране с Python -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/python.jpg"
+          data-title="Удостоверение за професионално обучение - Програмиране с Python"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат:'Удостоверение за професионално обучение - Програмиране с Python"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="
+              background-image: url(&quot;certificates/python.jpg&quot;);
+            "
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Удостоверение за професионално обучение - Програмиране с Python
+            </div>
+            <div class="cert-card__issuer">
+              Software University Bulgaria
+            </div>
+          </div>
+        </div>
+
+
+            <!-- Удостоверение за професионално обучение - Обектно-ориентирано програмиране с Python -->
+        <div
+          class="cert-card reveal-element"
+          data-img="certificates/object_oriented_python.jpg"
+          data-title="Удостоверение за професионално обучение - Обектно-ориентирано програмиране с Python"
+          role="button"
+          tabindex="0"
+          aria-label="Виж сертификат:'Удостоверение за професионално обучение - Обектно-ориентирано програмиране с Python"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="
+              background-image: url(&quot;certificates/object_oriented_python.jpg&quot;);
+            "
+          ></div>
+          <div class="cert-card__body">
+            <div class="cert-card__title">
+              Удостоверение за професионално обучение - Обектно-ориентирано програмиране с Python
+            </div>
+            <div class="cert-card__issuer">
+              Software University Bulgaria
+            </div>
+          </div>
+        </div>
+
+
+
+      <br /><br />
+       </div>
+      <a href="#caricatures" class="reveal-element cta-button section-next-btn" style="margin-top:48px;">ВИЖ КАРИКАТУРИ ↓</a>
+        </div>
+
+    </section>
+
+
+
+
+      <!-- =============================================
+         КАРИКАТУРИ СЕКЦИЯ
+         ============================================= -->
+    <section id="caricatures">
+      <h2 class="section-title reveal-element">АВТОРСКИ КАРИКАТУРИ</h2>
+
+      <div class="caricatures-grid">
+
+        <!-- КАРИКАТУРА № - -->
+        <div
+          class="cert-card reveal-element"
+          data-img="caricatures/Опитен ключар.jpg"
+          data-title="Подарък за рожден ден на опитен ключар"
+          role="button"
+          tabindex="0"
+          aria-label="Виж карикатура: Подарък за рожден ден на опитен ключар"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;caricatures/Опитен ключар.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            
+            <div class="cert-card__issuer">
+             Подарък за рожден ден на опитен ключар
+            </div>
+          </div>
+        </div>
+
+
+
+        <!-- КАРИКАТУРА № - -->
+        <div
+          class="cert-card reveal-element"
+          data-img="caricatures/Народен мотив.jpg"
+          data-title="Подарък за рожден ден с народен мотив"
+          role="button"
+          tabindex="0"
+          aria-label="Виж карикатура: Подарък за рожден ден с народен мотив"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;caricatures/Народен мотив.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            
+            <div class="cert-card__issuer">
+             Подарък за рожден ден с народен мотив
+            </div>
+          </div>
+        </div>
+
+
+        <!-- КАРИКАТУРА № - -->
+        <div
+          class="cert-card reveal-element"
+          data-img="caricatures/Червен килим.jpg"
+          data-title="Модна седмица на Червения килим!"
+          role="button"
+          tabindex="0"
+          aria-label="Виж карикатура: Модна седмица на Червения килим!"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;caricatures/Червен килим.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            
+            <div class="cert-card__issuer">
+             Модна седмица на Червения килим!
+            </div>
+          </div>
+        </div>
+
+
+         <!-- КАРИКАТУРА № - -->
+        <div
+          class="cert-card reveal-element"
+          data-img="caricatures/Карикатура - Георги.jpg"
+          data-title="Елегантен мъж със своята OPEL ASTRA OPC"
+          role="button"
+          tabindex="0"
+          aria-label="Виж карикатура: Елегантен мъж със своята OPEL ASTRA OPC"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;caricatures/Карикатура - Георги.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            
+            <div class="cert-card__issuer">
+              Елегантен мъж със своята OPEL ASTRA OPC
+            </div>
+          </div>
+        </div>
+
+
+         <!-- КАРИКАТУРА № - -->
+        <div
+          class="cert-card reveal-element"
+          data-img="caricatures/Коледен подарък.jpg"
+          data-title="Коледен подарък за семейство"
+          role="button"
+          tabindex="0"
+          aria-label="Виж карикатура: Коледен подарък за семейство"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;caricatures/Коледен подарък.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            
+            <div class="cert-card__issuer">
+              Коледен подарък за семейство
+            </div>
+          </div>
+        </div>
+
+        <!-- КАРИКАТУРА № - -->
+        <div
+          class="cert-card reveal-element"
+          data-img="caricatures/Елеонора.jpg"
+          data-title="Млада дама със своите домашни любимци и бърз автомобил"
+          role="button"
+          tabindex="0"
+          aria-label="Виж карикатура: Млада дама със своите домашни любимци и бърз автомобил"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;caricatures/Елеонора.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            
+            <div class="cert-card__issuer">
+             Млада дама със своите домашни любимци и бърз автомобил
+            </div>
+          </div>
+        </div>
+
+
+        <!-- КАРИКАТУРА № - -->
+        <div
+          class="cert-card reveal-element"
+          data-img="caricatures/Lindo Caricature.jpg"
+          data-title="Ресторант 'Линдо'"
+          role="button"
+          tabindex="0"
+          aria-label="Виж карикатура: Ресторант 'Линдо'"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;caricatures/Lindo Caricature.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            
+            <div class="cert-card__issuer">
+              Ресторант 'Линдо'
+            </div>
+          </div>
+        </div>
+
+
+                <!-- КАРИКАТУРА № - -->
+        <div
+          class="cert-card reveal-element"
+          data-img="caricatures/Майка.jpg"
+          data-title="Фризьорски салон 'Теди'"
+          role="button"
+          tabindex="0"
+          aria-label="Виж карикатура: Фризьорски салон 'Теди'"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;caricatures/Майка.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            
+            <div class="cert-card__issuer">
+              Фризьорски салон 'Теди'
+            </div>
+          </div>
+        </div>
+
+
+        <!-- КАРИКАТУРА № - -->
+        <div
+          class="cert-card reveal-element"
+          data-img="caricatures/Карикатура - Марияна.jpg"
+          data-title="Юбилей на семейство Йорданови"
+          role="button"
+          tabindex="0"
+          aria-label="Виж карикатура: Юбилей на семейство Йорданови"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;caricatures/Карикатура - Марияна.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            
+            <div class="cert-card__issuer">
+              Юбилей на семейство Йорданови
+            </div>
+          </div>
+        </div>
+
+
+        <!-- КАРИКАТУРА № - -->
+        <div
+          class="cert-card reveal-element"
+          data-img="caricatures/Арт Студио.jpg"
+          data-title="Арт Студио за прекрасни картини"
+          role="button"
+          tabindex="0"
+          aria-label="Виж карикатура: Арт Студио за прекрасни картини"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;caricatures/Арт Студио.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            
+            <div class="cert-card__issuer">
+              Арт Студио за прекрасни картини
+            </div>
+          </div>
+        </div>
+
+        
+        <!-- КАРИКАТУРА № - -->
+        <div
+          class="cert-card reveal-element"
+          data-img="caricatures/Студио за грим.jpg"
+          data-title="Студио за грим и красота"
+          role="button"
+          tabindex="0"
+          aria-label="Виж карикатура: Студио за грим и красота"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;caricatures/Студио за грим.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            
+            <div class="cert-card__issuer">
+              Студио за грим и красота
+            </div>
+          </div>
+        </div>
+
+        <!-- КАРИКАТУРА № - -->
+        <div
+          class="cert-card reveal-element"
+          data-img="caricatures/Юбилей на уважаван лекар.jpg"
+          data-title="Подарък за юбилей на уважаван лекар"
+          role="button"
+          tabindex="0"
+          aria-label="Виж карикатура: Подарък за юбилей на уважаван лекар"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;caricatures/Юбилей на уважаван лекар.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            
+            <div class="cert-card__issuer">
+              Подарък за юбилей на уважаван лекар
+            </div>
+          </div>
+        </div>
+
+
+        <!-- КАРИКАТУРА № - -->
+        <div
+          class="cert-card reveal-element"
+          data-img="caricatures/Рожден ден на медицинска сестра.jpg"
+          data-title="Подарък за рожден ден на уважавана медицинска сестра"
+          role="button"
+          tabindex="0"
+          aria-label="Виж карикатура: Подарък за рожден ден на уважавана медицинска сестра"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;caricatures/Рожден ден на медицинска сестра.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            
+            <div class="cert-card__issuer">
+              Подарък за рожден ден на уважавана медицинска сестра
+            </div>
+          </div>
+        </div>
+
+
+
+
+                <!-- КАРИКАТУРА № - -->
+        <div
+          class="cert-card reveal-element"
+          data-img="caricatures/Живко.jpg"
+          data-title="Опитен рибар със своя верен автомобил"
+          role="button"
+          tabindex="0"
+          aria-label="Виж карикатура: Опитен рибар със своя верен автомобил"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;caricatures/Живко.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            
+            <div class="cert-card__issuer">
+              Опитен рибар със своя верен автомобил
+            </div>
+          </div>
+        </div>
+
+
+
+
+        <!-- КАРИКАТУРА № - -->
+        <div
+          class="cert-card reveal-element"
+          data-img="caricatures/Николай.jpg"
+          data-title="Опитен рибар със своя кемпер"
+          role="button"
+          tabindex="0"
+          aria-label="Виж карикатура: Опитен рибар със своят кемпер"
+        >
+          <div class="cert-card__hint">Кликни за преглед</div>
+          <div
+            class="cert-card__bg"
+            style="background-image: url(&quot;caricatures/Николай.jpg&quot;)"
+          ></div>
+          <div class="cert-card__body">
+            
+            <div class="cert-card__issuer">
+              Опитен рибар със своят кемпер
+            </div>
+          </div>
+        </div>
+
+      <br /><br />
+       </div>
+      <a href="tel:+359894658832" class="reveal-element cta-button section-next-btn" style="margin-top:28px;">Нека обсъдим вашата идея още сега! ☎</a>
+        </div>
+
+          </div>
+      <a href="#experience" class="reveal-element cta-button section-next-btn" style="margin-top:88px;">ВИЖ ОПИТ ↓</a>
+        </div>
+
+    </section>
+
+
+    
+    
+    <!-- =============================================
+         EXPERIENCE СЕКЦИЯ
+         ============================================= -->
+    <section id="experience">
+      <h2 class="section-title reveal-element">КВАЛИФИКАЦИЯ</h2>
+
+      <div class="portfolio-grid experience-grid">
+
+        <a
+          href="https://ou1-radnevo.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="text-decoration: none; color: inherit; display: block"
+        >
+          <div class="project-card reveal-element experience-card">
+            <div>
+              <h3 style="color: #00ffc0; margin-bottom: 10px">
+                ПРЕПОДАВАТЕЛ ПО РОБОТИКА
+              </h3>
+              <p style="color: #ccc">
+                Първо основно училище "Св. Климент Охридски", гр. Раднево
+              </p>
+            </div>
+            <div style="text-align: right; min-width: 120px">
+              <span style="color: #888; font-size: 0.8rem">2026 - сега</span>
+            </div>
+          </div>
+        </a>
+
+
+        <a
+          href="https://9ou-stz.bg/%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8/"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="text-decoration: none; color: inherit; display: block"
+        >
+          <div class="project-card reveal-element experience-card">
+            <div>
+              <h3 style="color: #00ffc0; margin-bottom: 10px">
+                ПРЕПОДАВАТЕЛ ПО РОБОТИКА
+              </h3>
+              <p style="color: #ccc">
+                Девето основно училище "Веселин Ханчев" - гр. Стара Загора
+              </p>
+            </div>
+            <div style="text-align: right; min-width: 120px">
+              <span style="color: #888; font-size: 0.8rem">2024 - сега</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          href="https://bcnl.org/200-decza-uchastvaha-v-letnite-stem-lageri-v-stara-zagora"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="text-decoration: none; color: inherit; display: block"
+        >
+          <div class="project-card reveal-element experience-card">
+            <div>
+              <h3 style="color: #00ffc0; margin-bottom: 10px">
+                МЕНТОР ПО ИТ НА ЛЕТЕН STEM ЛАГЕР
+              </h3>
+              <p style="color: #ccc">IT Academy Stara Zagora</p>
+            </div>
+            <div style="text-align: right; min-width: 120px">
+              <span style="color: #888; font-size: 0.8rem"
+                >юни - септември 2024</span
+              >
+            </div>
+          </div>
+        </a>
+
+        <a
+          href="https://www.telerikacademy.com/school/cohorts"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="text-decoration: none; color: inherit; display: block"
+        >
+          <div class="project-card reveal-element experience-card">
+            <div>
+              <h3 style="color: #00ffc0; margin-bottom: 10px">
+                ПРЕПОДАВАТЕЛ ПО УЕБ ПРОГРАМИРАНЕ
+              </h3>
+              <p style="color: #ccc">Telerik Academy</p>
+            </div>
+            <div style="text-align: right; min-width: 120px">
+              <span style="color: #888; font-size: 0.8rem">2023 - 2024</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          href="https://itacademysz.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="text-decoration: none; color: inherit; display: block"
+        >
+          <div class="project-card reveal-element experience-card">
+            <div>
+              <h3 style="color: #00ffc0; margin-bottom: 10px">
+                ПРЕПОДАВАТЕЛ ПО ПРОГРАМИРАНЕ
+              </h3>
+              <p style="color: #ccc">IT Academy Stara Zagora</p>
+            </div>
+            <div style="text-align: right; min-width: 120px">
+              <span style="color: #888; font-size: 0.8rem">2021 - 2022</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+      <div
+        style="
+          display: flex;
+          justify-content: center;
+          width: 100%;
+          margin-top: 40px;
+        "
+      >
+        <a href="#contact" class="reveal-element cta-button section-next-btn"
+          >ВИЖ КОНТАКТИ ↓</a
+        >
+      </div>
+    </section>
+
+    <!-- =============================================
+         CONTACT СЕКЦИЯ
+         ============================================= -->
+    <section id="contact">
+      <h2 class="section-title reveal-element">СВЪРЖЕТЕ СЕ С МЕН</h2>
+
+      <div class="contact-grid">
+        <a
+          href="tel:+359894658832"
+          class="project-card reveal-element contact-card"
+        >
+          <div>
+            <h3 style="color: #00ffc0; margin-bottom: 10px">Телефонен номер</h3>
+            <p style="color: #ccc">+359 89 465 8832</p>
+          </div>
+          <div style="color: #00ffc0; font-size: 1.5rem">
+            <i class="fas fa-phone"></i>
+          </div>
+        </a>
+
+        <a
+          href="mailto:martin.minchev.dev@gmail.com"
+          class="project-card reveal-element contact-card"
+        >
+          <div>
+            <h3 style="color: #00ffc0; margin-bottom: 10px">Имейл</h3>
+            <p style="color: #ccc">martin.minchev.dev@gmail.com</p>
+          </div>
+          <div style="color: #00ffc0; font-size: 1.5rem">
+            <i class="fas fa-envelope"></i>
+          </div>
+        </a>
+
+        <div class="project-card reveal-element contact-card">
+          <div>
+            <h3 style="color: #00ffc0; margin-bottom: 10px">Локация</h3>
+            <p style="color: #ccc">
+              Стара Загора, България | <br />Дистанционна работа
+            </p>
+          </div>
+          <div style="color: #00ffc0; font-size: 1.5rem">
+            <i class="fas fa-location-dot"></i>
+          </div>
+        </div>
+
+        <div class="project-card reveal-element contact-card">
+          <div>
+            <h3 style="color: #00ffc0; margin-bottom: 10px">
+              Професионални мрежи
+            </h3>
+            <p style="color: #ccc">LinkedIn, GitHub &amp; ResearchGate</p>
+          </div>
+          <div class="social-icons-container">
+            <a
+              href="https://www.linkedin.com/in/martin-b-minchev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              title="LinkedIn"
+              ><i class="fab fa-linkedin"></i
+            ></a>
+            <a
+              href="https://github.com/MinchevCode"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              title="GitHub"
+              ><i class="fab fa-github"></i
+            ></a>
+            <a
+              href="https://www.researchgate.net/profile/Martin-Minchev-3?ev=hdr_xprf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              title="ResearchGate"
+              ><i class="fab fa-researchgate"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <br />
+      <a href="#cv-section" class="reveal-element cta-button section-next-btn"
+        >АВТОБИОГРАФИЯ ↓</a
+      >
+    </section>
+
+    <!-- =============================================
+         CV СЕКЦИЯ
+         ============================================= -->
+    <section id="cv-section">
+      <br /><br />
+      <a href="#hero" 
+       class="cta-button reveal-element back-to-top-btn" data-target="cv-section" 
+        style="
+        box-shadow:
+          0 0 12px rgba(0, 255, 192, 0.55),
+          0 0 5px rgba(250, 249, 249, 0.946),
+          inset 0 0 10px rgb(25, 215, 167);
+        animation: pulse-glow 2.4s ease-in-out infinite;
+        "
+        >ВРЪЩАНЕ В НАЧАЛОТО</a
+      >
+
+
+
+      <br /><br />
+      <div class="interactive-cv-container">
+        <a
+          href="https://drive.google.com/file/d/1HLIM19sTcCkTdXiz3vRgKdezxFZeT0-1/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="action-middle-btn"
+        >
+          <i class="fas fa-file-pdf"></i> Прегледай CV
+        </a>
+      </div>
+    </section>
+
+    <footer>
+        @All rights reserved | MinchevCodeLtd 
+    </footer>
+
+    <script>
+      // ─── 1. SCROLL PROGRESS BAR ───────────────────────────────────────────
+      window.addEventListener("scroll", function () {
+        var ws = document.body.scrollTop || document.documentElement.scrollTop;
+        var h =
+          document.documentElement.scrollHeight -
+          document.documentElement.clientHeight;
+        document.getElementById("scrollProgress").style.height =
+          (ws / h) * 100 + "%";
+      });
+
+      // ─── 2. HERO ZOOM-OUT ─────────────────────────────────────────────────
+      document.querySelectorAll(".hero-nav-btn").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          var targetEl = document.getElementById(
+            this.getAttribute("data-target"),
+          );
+          if (!targetEl) return;
+          var hero = document.getElementById("hero");
+          hero.style.transform = "scale(0.9)";
+          hero.style.opacity = "0.5";
+          setTimeout(function () {
+            targetEl.scrollIntoView({ behavior: "smooth" });
+            setTimeout(function () {
+              hero.style.transform = "scale(1)";
+              hero.style.opacity = "1";
+            }, 1000);
+          }, 100);
+        });
+      });
+
+      // ─── 3. SCROLL REVEAL ─────────────────────────────────────────────────
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) entry.target.classList.add("active");
+          });
+        },
+        { threshold: 0.15 },
+      );
+
+      document.querySelectorAll(".reveal-element").forEach(function (el) {
+        observer.observe(el);
+      });
+
+      // ─── 4. МУЗИКАЛЕН ПЛЕЪР ───────────────────────────────────────────────
+      var player = document.getElementById("audio-player");
+      var miniPlayer = document.getElementById("miniPlayer");
+      var playPauseBtn = document.getElementById("playPauseBtn");
+      var mainNote = document.getElementById("mainNote");
+      var songNameDisplay = document.getElementById("song-name");
+      var nextBtn = document.getElementById("nextBtn");
+      var prevBtn = document.getElementById("prevBtn");
+      var currentIdx = 0;
+
+      var tracks = [
+        { name: "Disturbed - Stricken", file: "track1.mp3" },
+        { name: "Disturbed - Decandance", file: "track2.mp3" },
+        { name: "Disturbed - Immortalized", file: "track3.mp3" },
+        { name: "Skillet - Hero", file: "track4.mp3" },
+        { name: "Skillet - Monster", file: "track5.mp3" },
+        { name: "Skillet - Rise", file: "track6.mp3" }, 
+    //    { name: "Skillet - Monster", file: "track7.mp3" },
+    //    { name: "Skillet - Monster", file: "track8.mp3" },
+
+
+      ];
+
+      function loadTrack(i) {
+        currentIdx = i;
+        player.src = tracks[i].file;
+        songNameDisplay.innerText = tracks[i].name;
+      }
+
+      mainNote.addEventListener("click", function () {
+        miniPlayer.classList.toggle("visible");
+        if (!player.src || player.src.endsWith("/")) loadTrack(0);
+      });
+      playPauseBtn.addEventListener("click", function () {
+        player.paused ? player.play() : player.pause();
+      });
+      nextBtn.addEventListener("click", function () {
+        loadTrack((currentIdx + 1) % tracks.length);
+        player.play();
+      });
+      prevBtn.addEventListener("click", function () {
+        loadTrack((currentIdx - 1 + tracks.length) % tracks.length);
+        player.play();
+      });
+      player.addEventListener("ended", function () {
+        nextBtn.click();
+      });
+      player.onplay = function () {
+        playPauseBtn.innerText = "⏸";
+        mainNote.innerText = "🔊";
+      };
+      player.onpause = function () {
+        playPauseBtn.innerText = "▶";
+        mainNote.innerText = "🎵";
+      };
+      loadTrack(0);
+
+      // ─── 5. CERTIFICATE LIGHTBOX ──────────────────────────────────────────
+      var lightbox = document.getElementById("certLightbox");
+      var lbImg = document.getElementById("certLightboxImg");
+      var lbCaption = document.getElementById("certLightboxCaption");
+      var lbClose = document.getElementById("certLightboxClose");
+      var lbInner = document.getElementById("certLightboxInner");
+
+      function openLightbox(src, title) {
+        lbImg.src = src;
+        lbImg.alt = title;
+        lbCaption.innerText = title;
+        lightbox.classList.add("active");
+        document.body.style.overflow = "hidden";
+        lbClose.focus();
+      }
+      function closeLightbox() {
+        lightbox.classList.remove("active");
+        document.body.style.overflow = "";
+        lbImg.src = "";
+      }
+
+      // Attach click to cert cards (only real ones with data-img)
+      document
+        .querySelectorAll(".cert-card[data-img]")
+        .forEach(function (card) {
+          function trigger() {
+            var img = card.getAttribute("data-img");
+            var title = card.getAttribute("data-title") || "Сертификат";
+            openLightbox(img, title);
+          }
+          card.addEventListener("click", trigger);
+          card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              trigger();
+            }
+          });
+        });
+
+      // Close on backdrop click (outside inner)
+      lightbox.addEventListener("click", function (e) {
+        if (!lbInner.contains(e.target)) closeLightbox();
+      });
+      lbClose.addEventListener("click", closeLightbox);
+
+      // Close on Escape
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && lightbox.classList.contains("active"))
+          closeLightbox();
+
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js')
+              .then(reg => console.log('Service Worker регистриран!', reg))
+              .catch(err => console.log('Грешка при регистрация:', err));
+          });
+        }
+      });
+
+      // ─── 6. MOBILE HAMBURGER MENU ─────────────────────────────────────────
+      var menuToggle = document.getElementById("mobileMenuToggle");
+      var navDrawer = document.getElementById("mobileNavDrawer");
+      var navOverlay = document.getElementById("mobileNavOverlay");
+
+      function openMenu() {
+        menuToggle.classList.add("open");
+        navDrawer.classList.add("open");
+        navOverlay.classList.add("open");
+        menuToggle.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeMenu() {
+        menuToggle.classList.remove("open");
+        navDrawer.classList.remove("open");
+        navOverlay.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+
+      menuToggle.addEventListener("click", function () {
+        navDrawer.classList.contains("open") ? closeMenu() : openMenu();
+      });
+
+      navOverlay.addEventListener("click", closeMenu);
+
+      // Close menu and scroll to section on link click
+      document.querySelectorAll(".mobile-nav-link").forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          var targetId = this.getAttribute("data-target");
+          var targetEl = document.getElementById(targetId);
+          closeMenu();
+          if (targetEl) {
+            setTimeout(function () {
+              targetEl.scrollIntoView({ behavior: "smooth" });
+            }, 350);
+          }
+        });
+      });
+
+      // Close on Escape
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && navDrawer.classList.contains("open")) {
+          closeMenu();
+        }
+      });
+    </script>
+  </body>
+</html>
